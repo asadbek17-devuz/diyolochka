@@ -1,0 +1,109 @@
+/* Night garden scene. Transparent: the night sky shows through. */
+.bloom {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  touch-action: none; /* dragging plants flowers instead of scrolling */
+  cursor: pointer;
+  transition: opacity 0.6s var(--ease-out); /* keep in sync with LEAVE_MS */
+  /* `backwards` only: a forwards fill would pin opacity and block the fade-out */
+  animation: bloom-in 0.9s var(--ease-out) backwards;
+}
+
+.bloom--leaving {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Pixels are set in JS; here the canvas only has to fill the scene. */
+.bloom__canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.bloom__caption {
+  position: absolute;
+  top: 21%;
+  left: 50%;
+  width: min(14em, calc(100% - 48px));
+  margin: 0;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(26px, 7.2vw, 36px);
+  line-height: 1.16;
+  color: var(--cream);
+  text-align: center;
+  text-wrap: balance;
+  /* dark halo keeps the words readable over petals */
+  text-shadow:
+    0 1px 3px rgba(18, 5, 11, 0.85),
+    0 2px 18px rgba(18, 5, 11, 0.9),
+    0 0 44px rgba(18, 5, 11, 0.75);
+  opacity: 0;
+  transform: translate(-50%, 10px);
+  transition:
+    opacity 1.4s var(--ease-out),
+    transform 1.4s var(--ease-out);
+  pointer-events: none;
+}
+
+.bloom--ready .bloom__caption {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.bloom__hint {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: max(28px, env(safe-area-inset-bottom));
+  margin: 0;
+  padding: 0 20px;
+  font-family: var(--font-body);
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-align: center;
+  color: var(--cream-dim);
+  text-shadow: 0 1px 10px rgba(18, 5, 11, 0.9);
+  transition: opacity 0.6s var(--ease-out);
+  animation: bloom-in 0.9s var(--ease-out) backwards;
+  pointer-events: none;
+}
+
+.bloom__hint--off {
+  opacity: 0;
+}
+
+/* The pulse sits on the inner span so the outer fade stays free. */
+.bloom__hint span {
+  display: inline-block;
+  animation: bloom-pulse 2.4s ease-in-out infinite;
+}
+
+@keyframes bloom-in {
+  from { opacity: 0; }
+}
+
+@keyframes bloom-pulse {
+  0%, 100% { opacity: 0.45; }
+  50% { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bloom,
+  .bloom__hint,
+  .bloom__hint span {
+    animation: none;
+  }
+
+  .bloom__caption {
+    transform: translate(-50%, 0);
+    transition: opacity 0.4s linear;
+  }
+}

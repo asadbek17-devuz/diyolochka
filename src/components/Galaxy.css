@@ -1,0 +1,68 @@
+.galaxy {
+  position: absolute;
+  inset: 0;
+  touch-action: none;
+  outline: none;
+  cursor: grab;
+  transition: opacity 0.7s var(--ease-out);
+}
+
+.galaxy--leaving {
+  opacity: 0;
+}
+
+.galaxy__canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.galaxy__caption {
+  position: absolute;
+  left: 24px;
+  right: 24px;
+  top: 74%;
+  margin: 0;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(26px, 7.2vw, 36px);
+  line-height: 1.2;
+  text-align: center;
+  text-wrap: balance;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 1.2s var(--ease-out) 0.3s, transform 1.2s var(--ease-out) 0.3s;
+  pointer-events: none;
+}
+
+.galaxy--heart .galaxy__caption,
+.galaxy--leaving .galaxy__caption {
+  opacity: 1;
+  transform: none;
+}
+
+.galaxy__hint {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: max(36px, env(safe-area-inset-bottom));
+  margin: 0;
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-align: center;
+  color: var(--cream-dim);
+  pointer-events: none;
+  animation: galaxy-pulse 2.4s ease-in-out infinite;
+}
+
+@keyframes galaxy-pulse {
+  0%, 100% { opacity: 0.45; }
+  50% { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .galaxy__hint { animation: none; }
+}

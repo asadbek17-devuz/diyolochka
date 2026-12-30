@@ -1,0 +1,60 @@
+/* Layout idea: one fixed full-screen stage; a canvas night sky behind, one scene at a time on top. */
+:root {
+  --night: #12050b;      /* page background, deepest */
+  --wine: #3a0d1f;       /* raised surfaces, glows near the horizon */
+  --rose: #ff5c8a;       /* the accent: hearts, progress, key words */
+  --blush: #ffc2d1;      /* soft secondary light */
+  --gold: #f2c48d;       /* warm sparkle, small details */
+  --cream: #fff3ea;      /* text */
+  --cream-dim: rgba(255, 243, 234, 0.62);
+
+  --font-display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --font-script: 'Marck Script', 'Segoe Script', cursive;
+  --font-body: 'Manrope', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background: var(--night);
+  color: var(--cream);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.5;
+  overflow: hidden;
+  overscroll-behavior: none;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+button:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 4px;
+  border-radius: 8px;
+}

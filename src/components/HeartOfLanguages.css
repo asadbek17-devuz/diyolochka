@@ -1,0 +1,299 @@
+/* Finale: a heart typeset from "I love you" in 100 languages.
+   Everything is positioned from JS (measured sizes); this file owns the look and the motion.
+   Only transform and opacity are animated. The scene itself is transparent: the sky is behind it. */
+
+.hol {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: transparent;
+  cursor: default;
+  perspective: 760px; /* the heart is a real 3D object: layers of words at different depths */
+}
+
+/* ---- hidden measuring layer: same font as the phrases, big size, never visible ---- */
+.hol__measure {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
+  pointer-events: none;
+  font-family: var(--font-body), system-ui, 'Noto Sans', sans-serif;
+  font-weight: 500;
+  font-size: 100px;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.hol__measure span {
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+
+/* ---- the heart: words + centre text, beating as one layer once assembled ---- */
+.hol__heart {
+  position: absolute;
+  inset: 0;
+  font-size: 9px; /* replaced from JS with the size at which all phrases fit */
+  pointer-events: none;
+  transform-style: preserve-3d;
+  animation: hol-sway 7s ease-in-out infinite alternate;
+}
+
+.hol--done .hol__heart {
+  animation: hol-beat 1.2s ease-in-out 0.7s infinite, hol-sway 7s ease-in-out infinite alternate;
+}
+
+/* slow turn left and right so the layers slide over each other */
+@keyframes hol-sway {
+  from { rotate: y -13deg; }
+  to { rotate: y 13deg; }
+}
+
+/* double thump, then a rest */
+@keyframes hol-beat {
+  0% { transform: scale(1); }
+  12% { transform: scale(1.045); }
+  24% { transform: scale(1); }
+  36% { transform: scale(1.028); }
+  50% { transform: scale(1); }
+  100% { transform: scale(1); }
+}
+
+.hol__phrase {
+  --c: var(--cream);
+  position: absolute;
+  left: 0;
+  top: 0;
+  font-family: var(--font-body), system-ui, 'Noto Sans', sans-serif;
+  font-weight: 500;
+  font-size: 1em;
+  line-height: 1;
+  white-space: nowrap;
+  color: var(--c);
+  /* a dark halo keeps the small text clear of the stars behind it */
+  text-shadow: 0 0 5px rgba(18, 5, 11, 0.9);
+  opacity: 0;
+  transition:
+    transform 1.4s var(--ease-out),
+    opacity 0.55s ease-out,
+    color 0.25s ease-out;
+}
+
+.hol__phrase--c1 { --c: var(--blush); }
+.hol__phrase--c2 { --c: var(--rose); }
+.hol__phrase--c3 { --c: var(--gold); }
+
+/* depth: brightest along the outline, softer towards the middle */
+.hol__phrase--r1 { color: color-mix(in srgb, var(--c) 84%, transparent); }
+.hol__phrase--r2 { color: color-mix(in srgb, var(--c) 68%, transparent); }
+
+/* after the assembly, moves are short: the pop on tap, a re-layout on resize */
+.hol--done .hol__phrase {
+  transition-duration: 0.4s, 0.3s, 0.25s;
+}
+
+.hol__phrase.is-pop {
+  z-index: 2;
+  color: #fff;
+  text-shadow:
+    0 0 4px rgba(18, 5, 11, 0.95),
+    0 0 10px var(--rose);
+}
+
+/* ---- centre text ---- */
+.hol__center {
+  position: absolute;
+  left: 50%;
+  top: 45%;
+  z-index: 3;
+  width: max-content;
+  max-width: 56%;
+  margin: 0;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 600;
+  font-size: clamp(18px, 8vw, 50px); /* replaced from JS */
+  line-height: 1.05;
+  text-align: center;
+  text-wrap: balance;
+  color: var(--cream);
+  text-shadow:
+    0 0 12px rgba(255, 92, 138, 0.85),
+    0 0 34px rgba(255, 92, 138, 0.5),
+    0 1px 2px rgba(18, 5, 11, 0.8);
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.8);
+  transition:
+    opacity 1.4s ease-out 0.5s,
+    transform 1.9s var(--ease-out) 0.5s;
+}
+
+.hol--done .hol__center {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+/* ---- counter above the heart: "42 / 100  японский" ---- */
+.hol__counter {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 18px;
+  margin: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  font-family: var(--font-body);
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--cream-dim);
+  font-variant-numeric: tabular-nums;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.6s ease-out;
+}
+
+.hol__counter.is-on {
+  opacity: 1;
+}
+
+.hol--done .hol__counter.is-on {
+  opacity: 0;
+}
+
+.hol__count {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.hol__lang {
+  text-align: left;
+  white-space: nowrap;
+  color: var(--blush);
+}
+
+/* ---- note and hint under the heart ---- */
+.hol__caption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 72%;
+  padding: 0 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  text-align: center;
+  pointer-events: none;
+}
+
+.hol__note,
+.hol__hint {
+  margin: 0;
+  opacity: 0;
+  transform: translateY(8px);
+  transition:
+    opacity 1.2s ease-out,
+    transform 1.4s var(--ease-out);
+}
+
+.hol__note {
+  max-width: 320px;
+  font-family: var(--font-script);
+  font-size: 20px;
+  line-height: 1.25;
+  color: var(--blush);
+  text-wrap: balance;
+  text-shadow: 0 0 14px rgba(255, 92, 138, 0.35);
+}
+
+.hol__hint {
+  font-family: var(--font-body);
+  font-size: 12px;
+  line-height: 1.4;
+  letter-spacing: 0.04em;
+  color: var(--cream-dim);
+}
+
+.hol--done .hol__note,
+.hol--done .hol__hint {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.hol--done .hol__note { transition-delay: 2s; }
+.hol--done .hol__hint { transition-delay: 3.3s; }
+
+/* ---- tooltip with the language of the tapped phrase ---- */
+.hol__tip {
+  --hol-tip-shift: -100%;
+  position: absolute;
+  z-index: 4;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-family: var(--font-body);
+  font-size: 12px;
+  line-height: 1.4;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  color: var(--cream);
+  background: rgba(58, 13, 31, 0.94);
+  border: 1px solid rgba(255, 194, 209, 0.38);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+  pointer-events: none;
+  transform: translate(-50%, var(--hol-tip-shift));
+  animation: hol-tip 1.6s ease-out both;
+}
+
+@keyframes hol-tip {
+  0% { opacity: 0; transform: translate(-50%, var(--hol-tip-shift)) scale(0.85); }
+  12% { opacity: 1; transform: translate(-50%, var(--hol-tip-shift)) scale(1); }
+  80% { opacity: 1; transform: translate(-50%, var(--hol-tip-shift)) scale(1); }
+  100% { opacity: 0; transform: translate(-50%, var(--hol-tip-shift)) scale(0.96); }
+}
+
+/* ---- reduced motion: phrases fade in where they belong, nothing flies, nothing beats ----
+   (.hol--calm is set from JS on the same media query; the query below is a second guard) */
+.hol--calm .hol__phrase {
+  transition:
+    opacity 0.45s ease-out,
+    color 0.25s ease-out;
+}
+
+.hol--calm .hol__heart {
+  animation: none;
+}
+
+.hol--calm .hol__center,
+.hol--calm .hol__note,
+.hol--calm .hol__hint {
+  transform: translate(-50%, -50%);
+  transition:
+    opacity 0.8s ease-out 0.3s,
+    transform 0s;
+}
+
+.hol--calm .hol__note,
+.hol--calm .hol__hint {
+  transform: none;
+}
+
+.hol--calm .hol__tip {
+  animation-name: hol-tip-calm;
+}
+
+@keyframes hol-tip-calm {
+  0%, 100% { opacity: 0; }
+  12%, 80% { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hol__heart {
+    animation: none !important;
+  }
+}

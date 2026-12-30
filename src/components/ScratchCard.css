@@ -1,0 +1,178 @@
+/* Scratch-to-reveal scene. Transparent: the night sky shows through. */
+.scratch {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 26px;
+  padding: 24px 20px max(28px, env(safe-area-inset-bottom));
+  transition: opacity 0.5s var(--ease-out); /* keep in sync with LEAVE_MS */
+  animation: scratch-in 0.9s var(--ease-out) backwards;
+}
+
+.scratch--revealed {
+  cursor: pointer;
+}
+
+.scratch--leaving {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.scratch__title {
+  margin: 0;
+  font-family: var(--font-script);
+  font-weight: 400;
+  font-size: 24px;
+  line-height: 1.2;
+  color: var(--blush);
+  text-align: center;
+  text-wrap: balance;
+  text-shadow: 0 0 18px rgba(255, 92, 138, 0.35);
+}
+
+/* Wrap: holds the glow behind the card and does the pop. */
+.scratch__wrap {
+  position: relative;
+  flex: none;
+}
+
+/* The card. Width also bows to short screens so title and hint always fit. */
+.scratch__card {
+  position: relative;
+  width: min(86vw, 360px, calc((100vh - 190px) * 0.8));
+  width: min(86vw, 360px, calc((100dvh - 190px) * 0.8));
+  min-width: 200px;
+  aspect-ratio: 4 / 5;
+  border-radius: 22px;
+  background:
+    radial-gradient(120% 90% at 50% 0%, rgba(255, 92, 138, 0.22), transparent 60%),
+    linear-gradient(160deg, #4a1229 0%, var(--wine) 45%, #26070f 100%);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 194, 209, 0.16),
+    inset 0 0 0 7px rgba(18, 5, 11, 0.18),
+    inset 0 0 0 8px rgba(242, 196, 141, 0.14),
+    0 18px 44px rgba(0, 0, 0, 0.45);
+}
+
+/* Soft rose glow behind the card. */
+.scratch__wrap::before {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 26px;
+  background: linear-gradient(160deg, rgba(255, 92, 138, 0.7), rgba(242, 196, 141, 0.45));
+  filter: blur(26px);
+  opacity: 0.45;
+  transition: opacity 0.9s var(--ease-out);
+  pointer-events: none;
+}
+
+.scratch--revealed .scratch__wrap {
+  animation: scratch-pop 0.8s var(--ease-out);
+}
+
+.scratch--revealed .scratch__wrap::before {
+  opacity: 1;
+}
+
+.scratch__inner {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  padding: 28px 24px;
+  text-align: center;
+}
+
+.scratch__heart {
+  flex: none;
+  color: var(--gold);
+  filter: drop-shadow(0 0 8px rgba(242, 196, 141, 0.5));
+}
+
+.scratch__secret {
+  margin: 0;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 600;
+  font-size: clamp(26px, 7.4vw, 36px);
+  line-height: 1.16;
+  color: var(--cream);
+  text-wrap: balance;
+  text-shadow: 0 0 24px rgba(255, 92, 138, 0.4);
+}
+
+/* The foil. Its pixels are set in JS; here it only has to match the card. */
+.scratch__cover {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  touch-action: none;
+  cursor: grab;
+  outline: none;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.25);
+  transition: opacity 0.7s var(--ease-out);
+}
+
+.scratch__cover:active {
+  cursor: grabbing;
+}
+
+.scratch__cover:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 5px;
+}
+
+.scratch--revealed .scratch__cover {
+  opacity: 0;
+  pointer-events: none;
+  box-shadow: none;
+}
+
+.scratch__hint {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-align: center;
+  color: var(--cream-dim);
+  animation: scratch-pulse 2.4s ease-in-out infinite;
+}
+
+@keyframes scratch-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes scratch-pop {
+  0% { transform: scale(1); }
+  38% { transform: scale(1.04); }
+  100% { transform: scale(1); }
+}
+
+@keyframes scratch-pulse {
+  0%, 100% { opacity: 0.45; }
+  50% { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scratch { animation: none; }
+  .scratch--revealed .scratch__wrap { animation: none; }
+  .scratch__hint { animation: none; }
+}

@@ -1,0 +1,106 @@
+.songs {
+  position: absolute;
+  z-index: 4;
+  top: max(14px, env(safe-area-inset-top));
+  right: 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+}
+
+.songs__toggle {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: var(--cream);
+  background: rgba(58, 13, 31, 0.55);
+  border: 1px solid rgba(255, 194, 209, 0.2);
+}
+
+.songs__toggle svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.songs__sheet {
+  width: min(260px, calc(100vw - 28px));
+  padding: 14px;
+  border-radius: 18px;
+  background: rgba(34, 8, 18, 0.92);
+  border: 1px solid rgba(255, 194, 209, 0.18);
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.5);
+  animation: songs-in 0.35s var(--ease-out);
+}
+
+@keyframes songs-in {
+  from { opacity: 0; transform: translateY(-8px) scale(0.96); }
+  to { opacity: 1; transform: none; }
+}
+
+.songs__title {
+  margin: 0 0 8px;
+  font-family: var(--font-script);
+  font-size: 20px;
+  color: var(--blush);
+}
+
+.songs__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.songs__item {
+  width: 100%;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  font-size: 15px;
+  text-align: left;
+  color: var(--cream-dim);
+}
+
+.songs__item.is-current {
+  color: var(--cream);
+  background: rgba(255, 92, 138, 0.14);
+}
+
+.songs__mark {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  border: 1px solid var(--cream-dim);
+}
+
+.songs__item.is-current .songs__mark {
+  border-color: var(--rose);
+  background: var(--rose);
+  box-shadow: 0 0 10px var(--rose);
+}
+
+.songs__mute {
+  width: 100%;
+  min-height: 40px;
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(255, 194, 209, 0.14);
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--cream-dim);
+}

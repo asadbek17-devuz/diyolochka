@@ -1,0 +1,102 @@
+.letter {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 28px 120px;
+  cursor: pointer;
+  outline: none;
+  transition: opacity 0.9s var(--ease-out);
+}
+
+.letter--leaving {
+  opacity: 0;
+}
+
+.letter__line {
+  margin: 0;
+  max-width: 15em;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(30px, 8.6vw, 46px);
+  line-height: 1.22;
+  text-align: center;
+  text-wrap: balance;
+  perspective: 600px; /* words swing up out of the depth */
+}
+
+.letter__word {
+  display: inline-block;
+  white-space: pre;
+  opacity: 0;
+  transform-origin: 50% 100%;
+  animation: letter-in 0.9s var(--ease-out) forwards;
+}
+
+.letter__word.is-accent {
+  color: var(--rose);
+  font-weight: 600;
+  text-shadow: 0 0 22px rgba(255, 92, 138, 0.55);
+}
+
+@keyframes letter-in {
+  from {
+    opacity: 0;
+    filter: blur(10px);
+    transform: translate3d(0, 0.7em, -320px) rotateX(-80deg);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+    transform: none;
+  }
+}
+
+.letter__foot {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: max(36px, env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.letter__dots {
+  display: flex;
+  gap: 8px;
+}
+
+.letter__dots span {
+  width: 18px;
+  height: 2px;
+  border-radius: 2px;
+  background: rgba(255, 194, 209, 0.2);
+  transition: background 0.5s;
+}
+
+.letter__dots span.is-on {
+  background: var(--gold);
+}
+
+.letter__hint {
+  margin: 0;
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--cream-dim);
+  animation: letter-pulse 2.4s ease-in-out infinite;
+}
+
+@keyframes letter-pulse {
+  0%, 100% { opacity: 0.45; }
+  50% { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .letter__word { animation-duration: 0.01s; animation-delay: 0s !important; }
+  .letter__hint { animation: none; }
+}
