@@ -60,7 +60,7 @@ export const FINALE_NOTE = 'на 100 языках, и на каждом это �
 // start = the second it begins from (set it to the part you like most).
 // If the file is missing, a soft generated melody plays instead.
 export const TRACKS = [
-  { id: 'bosanova', title: 'Баста · Босанова', file: 'music/basta-bosanova.mp3', start: 65 },
+  { id: 'bosanova', title: 'Баста · Босанова', file: 'music/basta-bosanova.mp3', start: 2 },
   { id: 'lyublyu', title: 'Я тебя люблю', file: 'music/ya-tebya-lyublyu.mp3', start: 0 },
 ]
 export const MELODY_TITLE = 'Нежная мелодия'
